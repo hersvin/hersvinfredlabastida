@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hersvin Labastida">
+  <rect width="64" height="64" rx="14" fill="#0F1B2D"/>
+  <rect x="12" y="37" width="40" height="9" rx="1.5" fill="#F4B740"/>
+  <g fill="none" stroke="#F6F7F4" stroke-width="6" stroke-linecap="square">
+    <path d="M17 16v26M31 16v26M17 29h14"/>
+    <path d="M40 16v26h9"/>
+  </g>
+</svg>

@@ -37,7 +37,9 @@ function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur">
       <div className={`${container} flex h-16 items-center justify-between gap-4`}>
-        <a href="#top" className="font-display text-lg font-semibold tracking-tight">
+        <a href="#top" className="flex items-center gap-2.5 font-display text-lg font-semibold tracking-tight">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.svg" alt="" width={32} height={32} className="h-8 w-8" />
           Hersvin Labastida
         </a>
         <nav aria-label="Main" className="flex items-center gap-1">

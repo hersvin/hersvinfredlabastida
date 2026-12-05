@@ -1,16 +1,22 @@
 import type { Metadata, Viewport } from 'next'
-import { Bricolage_Grotesque, IBM_Plex_Sans } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import { Toaster } from '@/components/ui/toaster'
 
-const bricolage = Bricolage_Grotesque({
-  subsets: ['latin'],
+// Fonts are self-hosted (SIL Open Font License) instead of loaded with next/font/google:
+// on Vercel, Turbopack failed to resolve the Google font files ("next/font/google queries
+// have exactly one entry"). Local files also mean no network fetch during the build.
+const bricolage = localFont({
+  src: './fonts/bricolage-grotesque-latin-var.woff2',
+  weight: '200 800',
+  display: 'swap',
   variable: '--font-bricolage',
 })
 
-const plex = IBM_Plex_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+const plex = localFont({
+  src: './fonts/ibm-plex-sans-latin-var.woff2',
+  weight: '400 600',
+  display: 'swap',
   variable: '--font-plex',
 })
 
