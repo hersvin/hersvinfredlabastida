@@ -1,304 +1,242 @@
-export const profileData = {
-  name: 'Hersvin Fred',
-  title: 'Frontend Developer',
+// All site content lives here. Project details are taken from the public repositories
+// at https://github.com/hersvin (READMEs, roadmaps and package.json files).
+
+export const profile = {
+  name: 'Hersvin Fred Labastida',
+  // TODO: confirm the headline. Current job title is "Web and Mobile Developer".
+  role: 'Full-stack developer, frontend focused',
   avatar: '/profile.jpg',
   email: 'hersvinlabastida@gmail.com',
   phone: '+63 993 0880 598',
-  birthday: 'January 13, 2002',
-  location: 'Bagong Barrio, Caloocan City, Philippines',
-  social: {
-    github: 'https://github.com/hersvin',
-    facebook: 'https://facebook.com/hersvin',
-    instagram: 'https://instagram.com/hersvinfred',
-    linkedIn: 'https://www.linkedin.com/in/hersvinfred',
+  location: 'Caloocan City, Metro Manila, Philippines',
+  availability: 'Open to new opportunities',
+  // TODO: put your CV in /public (for example /public/Hersvin-Labastida-CV.pdf) and set the path here.
+  resumeUrl: '',
+  github: 'https://github.com/hersvin',
+  linkedIn: 'https://www.linkedin.com/in/hersvinfred',
+}
+
+export const hero = {
+  headline: 'I build the systems that get companies off spreadsheets.',
+  intro:
+    'HR, payroll, inventory and member management, built end to end: the web app your staff use every day, the API and database behind it, and the mobile app in their pocket. 3+ years shipping this for three companies.',
+}
+
+/** The hero ledger: what a company gets from one hire. */
+export const ledger = {
+  title: 'What one hire covers',
+  lines: [
+    { item: 'Web app your team works in', detail: 'React, Next.js, TypeScript, Tailwind CSS' },
+    { item: 'API and database behind it', detail: 'NestJS, Express, PostgreSQL, MSSQL, MySQL' },
+    { item: 'Mobile app for staff and members', detail: 'React Native, Expo' },
+    { item: 'Docs and tests the next dev can trust', detail: 'OpenAPI, Vitest, Zod, Prisma migrations' },
+  ],
+  total: { item: 'Developers to hire', value: '1' },
+}
+
+/** How the work turns into money for an employer. Each claim points at evidence below. */
+export const value = [
+  {
+    title: 'Manual work becomes software',
+    body: 'I have built HR, payroll and timekeeping, inventory, performance reviews and church operations systems. Each one replaces spreadsheets, paper forms or chat threads with one source of truth, so fewer hours go to re-typing and chasing approvals.',
+    proof: 'HRIS, Inventory, Performance Management',
   },
+  {
+    title: 'One person ships the whole feature',
+    body: 'I can take a feature from database table to API endpoint to web screen to mobile screen. That means fewer handoffs, fewer waiting days, and a smaller team for the same roadmap.',
+    proof: 'Church Management System, AI-yuda',
+  },
+  {
+    title: 'Code your team can keep',
+    body: 'Typed end to end with TypeScript and Zod, documented with generated OpenAPI references, covered by Vitest, and organized as monorepos with shared packages. New developers onboard faster and changes break less.',
+    proof: 'Church Management System, HRIS',
+  },
+]
+
+export type CaseStudy = {
+  slug: string
+  name: string
+  kind: string
+  problem: string
+  built: string
+  modules: string[]
+  stack: string[]
+  repo?: string
+  live?: string
+  image?: string
 }
 
-export const aboutData = {
-  description: [
-    "I’m a Frontend Developer from Bagong Barrio, Caloocan City, specializing in building responsive, interactive, and user-focused web interfaces. I enjoy turning ideas into clean, functional, and visually engaging applications that deliver great user experiences.",
+export const caseStudies: CaseStudy[] = [
+  {
+    slug: 'church-management-system',
+    name: 'Church Management System',
+    kind: 'Web, API and mobile monorepo',
+    problem:
+      'A church with several branches tracks members, events, room bookings, classes and kids check-in across separate lists, with no clear view of attendance or growth.',
+    built:
+      'A pnpm monorepo with a public site and admin app in Next.js 16, a NestJS REST API on PostgreSQL through Prisma, shared Zod schemas and role permissions, an Expo mobile app, and API docs generated on every boot.',
+    modules: ['Members and households', 'Events and RSVP', 'Room booking', 'Kids check-in', 'School and classes', 'Reports with CSV and PDF export', 'Role-based access and audit log'],
+    stack: ['Next.js 16', 'NestJS', 'PostgreSQL', 'Prisma', 'Zod', 'TanStack Query', 'Expo', 'Vitest'],
+    repo: 'https://github.com/hersvin/church-management-system',
+  },
+  {
+    slug: 'hris',
+    name: 'Human Resources Information System',
+    kind: 'Company operations suite',
+    problem:
+      'Employee records, leave, attendance and payroll inputs spread across spreadsheets lead to duplicate data, manual approvals and weak document control.',
+    built:
+      'The HR product of a company systems monorepo: a NestJS backend on PostgreSQL with TypeORM, file storage on MinIO, one-time-password sign-in, health checks and a Scalar API reference, planned alongside accounting, inventory and point-of-sale products.',
+    modules: ['Employee lifecycle', 'Recruitment and onboarding', 'Leave and attendance', 'Payroll inputs', 'Performance', 'Documents and assets'],
+    stack: ['NestJS', 'PostgreSQL', 'TypeORM', 'MinIO', 'OTP auth', 'Docker', 'Vitest'],
+    repo: 'https://github.com/hersvin/vin-solutions-corp',
+  },
+  {
+    slug: 'inventory',
+    name: 'Inventory Management',
+    kind: 'Operations dashboard',
+    problem:
+      'Without live stock levels, teams over-order, run out of best sellers, and cannot see which suppliers or products drive the business.',
+    built:
+      'A Next.js dashboard for products, categories, stock levels and suppliers, with analytics charts, team management and per-user permissions.',
+    modules: ['Products and categories', 'Stock levels', 'Suppliers', 'Analytics', 'Team and permissions'],
+    stack: ['Next.js', 'TypeScript', 'Zustand', 'Recharts', 'React Hook Form', 'Radix UI'],
+    repo: 'https://github.com/hersvin/inventory-fe',
+  },
+  {
+    slug: 'pms',
+    name: 'Performance Management API',
+    kind: 'Backend service',
+    problem:
+      'Performance reviews done on paper make it hard to set goals, track KPIs and compare results across a team.',
+    built:
+      'A NestJS API on Microsoft SQL Server with JWT sign-in, employee records, KPI goals and behavioral assessments, Swagger docs, health checks and email notifications.',
+    modules: ['Employees', 'KPI goals', 'Behavioral assessments', 'JWT auth'],
+    stack: ['NestJS', 'MSSQL', 'JWT', 'Swagger', 'Nodemailer', 'Vitest'],
+    repo: 'https://github.com/hersvin/pms',
+  },
+  {
+    slug: 'aiyuda',
+    name: 'AI-yuda',
+    kind: 'Mobile app and API',
+    problem:
+      'Handing out government aid (ayuda) by paper list is slow and easy to abuse: the same person can claim twice.',
+    built:
+      'An Expo mobile app that verifies residents with the camera, QR codes and face detection, with maps and document capture, backed by an Express and MySQL API that tracks pending, verified and allowed members.',
+    modules: ['QR and face verification', 'Member verification flow', 'Maps', 'Document capture'],
+    stack: ['React Native', 'Expo', 'Express', 'MySQL', 'Sequelize', 'JWT'],
+    repo: 'https://github.com/hersvin/AIYUDA',
+  },
+  {
+    slug: 'grace-testament-church',
+    name: 'Grace Testament Church website',
+    kind: 'Live website',
+    problem: 'A church needs a public site visitors can find, plus a place for staff to manage it.',
+    built: 'A Next.js site with a public landing area and an admin area, animated with Framer Motion and WebGL.',
+    modules: ['Public landing pages', 'Admin area'],
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
+    repo: 'https://github.com/hersvin/grace-testament-church',
+    live: 'https://grace-testament-church.vercel.app',
+  },
+]
 
-    "My work focuses on creating intuitive and accessible user interfaces that are both visually appealing and highly functional. I pay close attention to detail, performance, and usability to ensure smooth and seamless interactions across devices. My goal is to bring designs to life in a way that effectively communicates brand identity and purpose. I’ve worked with modern frontend technologies including React, Next.js, TypeScript, and Tailwind CSS."
-  ],
-  services: [
-    {
-      icon: 'IconCode',
-      title: 'Frontend Development',
-      description: 'Building modern, responsive web applications with React, Next.js, and TypeScript.',
-    },
-    {
-      icon: 'Smartphone',
-      title: 'Mobile Development',
-      description: 'Professional development of mobile applications with React Native and modern tools.',
-    },
-    {
-      icon: 'IconWorld',
-      title: 'Web Development',
-      description: 'Developing full-stack web applications with scalable architecture, API integration, and optimized performance.',
-    }, {
-      icon: 'IconPalette',
-      title: 'UI/UX Design',
-      description: 'Designing clean, user-centered interfaces with a focus on usability, accessibility, and modern visual aesthetics.',
-    },
-  ],
-  references: [
-    {
-      avatar: '/professional-man.jpg',
-      name: 'Franco De Chavez',
-      text: 'Maayos at organisado ang naging paggawa ng system para sa aming business workflow. Maganda ang communication at mabilis siyang mag-adjust sa changes na kailangan namin.',
-    },
-    {
-      avatar: '/professional-man.jpg',
-      name: 'Michael Macabasag',
-      text: 'Mahusay sa parehong frontend at backend development. Naipasa ang project bago ang deadline at malinis ang code kaya madaling i-maintain at i-improve.',
-    },
-    {
-      avatar: '/professional-man.jpg',
-      name: 'Joseph Abbelanosa',
-      text: 'Maaasahan at may malalim na technical skills. Malaki ang naitulong niya sa pag-improve ng performance ng system at nakapagbigay ng praktikal na solusyon sa mga existing issues.',
-    },
-  ],
-  clients: [
-    { name: 'Slashtech Corp', logo: '/slashtech.jpg' },
-    { name: 'Endless Logic Innovations Corp.', logo: '/eli.jpg' },
-    { name: 'Intellismart Technology Inc.', logo: '/iti.jpg' },
-    { name: 'Wyntap', logo: '/wyntap.jpg' },
-  ],
+/** Smaller and earlier projects, listed compactly. */
+export const otherWork: { name: string; note: string; stack: string; repo?: string }[] = [
+  // TODO: confirm these three were built at Intellismart (no public code).
+  { name: 'HRDotNet', note: 'HR web app: payroll, timekeeping, filing (at work, private code)', stack: 'React, TypeScript, .NET, MSSQL' },
+  { name: 'HRPocket', note: 'HR mobile companion app (at work, private code)', stack: 'React, TypeScript, .NET' },
+  { name: 'Day One', note: 'Job board for browsing and applying (at work, private code)', stack: 'React, Zustand, .NET, MSSQL' },
+  { name: 'BookAJob', note: 'Marketplace for booking professionals', stack: 'Vue, Laravel, MySQL', repo: 'https://github.com/hersvin/BookAJob' },
+  { name: 'ERP for SBF', note: 'Enterprise resource planning system', stack: 'JavaScript, SCSS', repo: 'https://github.com/hersvin/ERP_SBF' },
+  { name: 'HRIS in React', note: 'HR information system', stack: 'React, MySQL', repo: 'https://github.com/hersvin/HRIS-REACT' },
+  { name: 'HRIS in Angular', note: 'The same HRIS rebuilt in Angular', stack: 'Angular, Ant Design, MongoDB', repo: 'https://github.com/hersvin/HRIS-ANGULAR' },
+  { name: 'HRIS in PHP', note: 'The original HRIS', stack: 'PHP, MySQL', repo: 'https://github.com/hersvin/HRIS-PHP' },
+  { name: 'Classroom Management System', note: 'Classes and students', stack: 'PHP, MySQL', repo: 'https://github.com/hersvin/classroom-management-system' },
+  { name: 'Funeral System', note: 'Funeral service operations', stack: 'PHP, MySQL', repo: 'https://github.com/hersvin/funeral-system' },
+  { name: 'Inventory API', note: 'Backend for the inventory dashboard, just started', stack: 'Not pushed yet', repo: 'https://github.com/hersvin/inventory-be' },
+  { name: 'BizTrack', note: 'Business tracking app, just started', stack: 'Not pushed yet', repo: 'https://github.com/hersvin/biz-track' },
+  { name: 'This portfolio', note: 'The site you are on', stack: 'Next.js, TypeScript, Tailwind CSS', repo: 'https://github.com/hersvin/hersvinfredlabastida' },
+]
 
-  stacks: [
-    { name: 'React', logo: '/react.png' },
-    { name: 'Next.js', logo: '/nextjs.png' },
-    { name: 'TypeScript', logo: '/typescript.png' },
-    { name: 'Tailwind CSS', logo: '/tailwindcss.png' },
-    { name: 'Framer Motion', logo: '/framer-motion.png' },
-    { name: 'Node.js', logo: '/node-js.png' },
-    { name: 'Express', logo: '/express.png' },
-    { name: 'MongoDB', logo: '/mongodb.png' },
-  ],
-}
+export const experience = [
+  {
+    role: 'Web and Mobile Developer',
+    company: 'Intellismart Technology Inc.',
+    logo: '/iti.jpg',
+    period: 'Jul 2024 to present',
+    points: [
+      'Develop responsive web and mobile applications with modern frameworks.',
+      'Build reusable components and integrate REST APIs.',
+      'Improve performance and user experience across platforms.',
+      'Take part in feature planning and code reviews.',
+    ],
+  },
+  {
+    role: 'Junior Developer',
+    company: 'Endless Logic Innovations Corp.',
+    logo: '/eli.jpg',
+    period: 'Jan 2024 to Jul 2024',
+    points: [
+      'Built web applications with modern frontend and backend technologies.',
+      'Delivered UI improvements, API integrations and production bug fixes.',
+      'Worked in an Agile team with Git-based workflows.',
+    ],
+  },
+  {
+    role: 'PHP Developer',
+    company: 'Slashtech Solutions Corp.',
+    logo: '/slashtech.jpg',
+    period: 'Jul 2023 to Jan 2024',
+    points: [
+      'Developed and maintained PHP backend modules for internal business systems.',
+      'Implemented CRUD features, optimized database queries and supported API integrations.',
+      'Worked with senior developers on bug fixes, stability and deployments.',
+    ],
+  },
+]
 
-export const resumeData = {
-  education: [
-    {
-      title: 'University of Caloocan City',
-      period: '2020 — 2024',
-      description:
-        'Graduated with a degree in Computer Science, focusing on advanced software engineering, full-stack web development, and algorithms. Developed a strong foundation in building scalable, efficient, and user-centric applications while mastering modern programming paradigms.',
-    },
-    {
-      title: 'AMA Computer Learning Center',
-      period: '2018 — 2020',
-      description: 'Completed Senior High School under the Information and Communications Technology (ICT) strand, gaining foundational knowledge in programming and computer hardware.',
-    },
-    {
-      title: 'Bagong Barrio National High School',
-      period: '2014 — 2018',
-      description: 'Completed Junior High School with active participation in various academic and extracurricular activities.',
-    },
-    {
-      title: 'Bagong Barrio Elementary School',
-      period: '2008 — 2014',
-      description: 'Completed primary education, developing foundational academic skills and a strong sense of community.',
-    },
-  ],
-  experience: [
-    {
-      title: "PHP Developer",
-      period: "July 2023 — January 2024",
-      company: "Slashtech Solutions Corp",
-      description:
-        "Developed and maintained backend modules using PHP for internal business systems. Implemented CRUD operations, optimized database queries, and supported API integrations for client-facing applications. Collaborated with senior developers to fix bugs, improve system stability, and deploy updates."
-    },
-    {
-      title: "Junior Developer",
-      period: "January 2024 — July 2024",
-      company: "Endless Logic Innovations Corp",
-      description:
-        "Assisted in building web applications using modern frontend and backend technologies. Worked on UI improvements, API consumption, and debugging production issues. Gained hands-on experience in team-based development workflows, Git version control, and Agile practices."
-    },
-    {
-      title: "Web and Mobile Developer",
-      period: "July 2024 — Present",
-      company: "Intellismart Technology Inc.",
-      description:
-        "Developing responsive web and mobile applications using modern frameworks. Responsible for building reusable components, integrating REST APIs, and improving application performance. Actively involved in planning features, code reviews, and optimizing user experience across platforms."
-    }
-  ],
-  skills: [
-    { name: 'Web Design', level: 90 },
-    { name: 'Frontend Development', level: 95 },
-    { name: 'Backend Development', level: 80 },
-    { name: 'Database Design', level: 70 },
-  ],
-}
+export const education = [
+  { title: 'BS Computer Science', school: 'University of Caloocan City', period: '2020 to 2024' },
+  { title: 'Senior High School, ICT strand', school: 'AMA Computer Learning Center', period: '2018 to 2020' },
+]
 
-export const portfolioData = {
-  categories: ['all', 'mobile', 'web development'],
-  projects: [
-    {
-      title: 'HRIS - PHP',
-      category: 'web development',
-      image: '/image1.png',
-      description: 'Full stack human resources information system',
-      tech: ['PHP', 'Bootstrap', 'MySQL', "HTML", "CSS", "JS"],
-      githubUrl: 'https://github.com/hersvin/HRIS-PHP',
-    },
-    {
-      title: 'HRIS - React',
-      category: 'web development',
-      image: '/image1.png',
-      description: 'Full stack human resources information system',
-      tech: ['React', 'Bootstrap', 'MySQL', "HTML", "CSS", "JS"],
-      githubUrl: 'https://github.com/hersvin/HRIS-REACT',
-    },
-    {
-      title: 'Enterprise Resource Planning - SBF',
-      category: 'web development',
-      image: '/image1.png',
-      description: 'Full stack human resources information system',
-      tech: ['React', 'Bootstrap', 'MySQL', "HTML", "CSS", "JS"],
-      githubUrl: 'https://github.com/hersvin/ERP_SBF',
-    },
-    {
-      title: 'HRIS - Angular',
-      category: 'web development',
-      image: '/image1.png',
-      description: 'Full stack human resources information system',
-      tech: ['Angular', 'Ant Design', 'MONGO DB', "HTML", "CSS", "TS"],
-      githubUrl: 'https://github.com/hersvin/HRIS-ANGULAR',
-    },
-    {
-      title: 'BookAJob',
-      category: 'mobile',
-      image: '/image2.png',
-      description: 'A navigation app containing a list of jobs done by professionals',
-      tech: ['React Native', 'Laravel', 'Vue JS', "HTML", "CSS", "JS", "MySQL"],
-      githubUrl: 'https://github.com/hersvin/BookAJob',
-    },
-    {
-      title: 'Classroom Management System',
-      category: 'web development',
-      image: '/image1.png',
-      description: 'Modern portfolio design for creative professionals',
-      tech: ['PHP', 'Bootstrap', 'MySQL', "HTML", "CSS", "JS"],
-      githubUrl: 'https://github.com/hersvin/classroom-management-system',
-    },
-    {
-      title: 'Funeral System',
-      category: 'web development',
-      image: '/image1.png',
-      description: 'Modern portfolio design for creative professionals',
-      tech: ['PHP', 'Bootstrap', 'MySQL', "HTML", "CSS", "JS"],
-      githubUrl: 'https://github.com/hersvin/funeral-system',
-    },
-    {
-      title: 'HRPocket',
-      category: 'mobile',
-      image: '/image2.png',
-      description: 'A mobile app containing of hr services such as payroll, timekeeping and filing applications',
-      tech: ['React', 'TailwindCSS', '.Net', 'TypeScript'],
-      liveUrl: '',
-      githubUrl: '',
-    },
-    {
-      title: 'HRDotNet',
-      category: 'web development',
-      image: '/image1.png',
-      description: 'A web app containing of hr services such as payroll, timekeeping and filing applications',
-      tech: ['React', 'TailwindCSS', '.Net', 'TypeScript', "MSSQL"],
-      liveUrl: '',
-      githubUrl: '',
-    },
-    {
-      title: 'Day One',
-      category: 'web development',
-      image: '/image1.png',
-      description: 'A web app that view a list of job positions and you can apply here',
-      tech: ['React', '.Net', 'MSSQL', "TailwindCSS", "Zustand"],
-      liveUrl: '',
-      githubUrl: '',
-    },
-    {
-      title: 'AI-yuda',
-      category: 'mobile',
-      image: '/image2.png',
-      description: 'A mobile app containing of IOT, which you can use camera to scan a QR Code to get your Ayuda',
-      tech: ['Next.js', 'Sanity CMS', 'Stripe'],
-      liveUrl: '',
-      githubUrl: 'https://github.com/hersvin/AIYUDA',
-    },
-  ],
-}
+export const skills = [
+  { group: 'Frontend', items: 'React, Next.js, TypeScript, Tailwind CSS, TanStack Query, Zustand, Framer Motion' },
+  { group: 'Backend', items: 'NestJS, Node.js, Express, PHP, Laravel, .NET, REST, OpenAPI' },
+  { group: 'Data', items: 'PostgreSQL, MSSQL, MySQL, MongoDB, Prisma, TypeORM, Sequelize' },
+  { group: 'Mobile', items: 'React Native, Expo' },
+  { group: 'Practice', items: 'Vitest, Zod, monorepos with pnpm, Docker, Git, Agile' },
+]
 
-export const blogData = {
-  posts: [
-    {
-      title: 'Building Modern Web Applications with Next.js 15',
-      category: 'Development',
-      date: 'Mar 15, 2024',
-      readTime: '8 min',
-      image: '/web-development-coding.png',
-      excerpt: 'Deep dive into Next.js 15 features and App Router enhancements.',
-      tags: ['Next.js', 'React', 'Web Development'],
-      slug: 'building-modern-web-apps-nextjs-15',
-    },
-    {
-      title: 'Microservices Architecture: A Complete Guide',
-      category: 'Architecture',
-      date: 'Mar 8, 2024',
-      readTime: '12 min',
-      image: '/software-architecture.jpg',
-      excerpt: 'Design scalable microservices with real-world examples.',
-      tags: ['Architecture', 'Backend', 'DevOps'],
-      slug: 'microservices-architecture-guide',
-    },
-    {
-      title: 'The Art of UI/UX: Creating Delightful Experiences',
-      category: 'Design',
-      date: 'Feb 28, 2024',
-      readTime: '6 min',
-      image: '/ui-ux-design-concept.png',
-      excerpt: 'Principles of exceptional UI/UX design for interfaces users love.',
-      tags: ['Design', 'UI/UX', 'Frontend'],
-      slug: 'art-of-uiux-delightful-experiences',
-    },
-    {
-      title: 'TypeScript Best Practices for Large-Scale Applications',
-      category: 'Development',
-      date: 'Feb 20, 2024',
-      readTime: '10 min',
-      image: '/web-development-coding.png',
-      excerpt: 'Master TypeScript patterns for maintainable, type-safe code.',
-      tags: ['TypeScript', 'JavaScript', 'Best Practices'],
-      slug: 'typescript-best-practices',
-    },
-    {
-      title: 'Building Real-Time Applications with WebSockets',
-      category: 'Development',
-      date: 'Feb 12, 2024',
-      readTime: '9 min',
-      image: '/software-architecture.jpg',
-      excerpt: 'Implement real-time features using WebSockets and modern frameworks.',
-      tags: ['WebSockets', 'Real-time', 'Backend'],
-      slug: 'realtime-apps-websockets',
-    },
-    {
-      title: 'Mastering CSS Grid and Flexbox Layouts',
-      category: 'Design',
-      date: 'Feb 5, 2024',
-      readTime: '7 min',
-      image: '/ui-ux-design-concept.png',
-      excerpt: 'Modern CSS layout techniques with practical examples.',
-      tags: ['CSS', 'Layout', 'Frontend'],
-      slug: 'mastering-css-grid-flexbox',
-    },
-  ],
-}
-
-export const contactData = {
-  email: 'hersvinlabastida@gmail.com',
-  phone: '+63 993 0880 598',
-  location: 'Bagong Barrio, Caloocan City, Philippines',
-  mapEmbedUrl:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7719.7373023502305!2d120.98998569549303!3d14.663394572742648!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b69b73604f01%3A0xfad75678831fc9f1!2sBagong%20Barrio%20West%2C%20Caloocan%2C%20Metro%20Manila!5e0!3m2!1sen!2sph!4v1778304338207!5m2!1sen!2sph'
-}
+// TODO: these quotes are in Tagalog. Add English versions (with the authors' OK) for international recruiters.
+// TODO: add quotes for Rod De Guzman and Jeffrey Biona; until then their cards say they are available on request.
+export const references: { name: string; position: string; company: string; text?: string }[] = [
+  {
+    name: 'Franco De Chavez',
+    position: 'Web Developer',
+    company: 'Intellismart Technology Inc.',
+    text: 'Maayos at organisado ang naging paggawa ng system para sa aming business workflow. Maganda ang communication at mabilis siyang mag-adjust sa changes na kailangan namin.',
+  },
+  {
+    name: 'Michael Macabasag',
+    position: 'UI/UX Designer',
+    company: 'Intellismart Technology Inc.',
+    text: 'Mahusay sa parehong frontend at backend development. Naipasa ang project bago ang deadline at malinis ang code kaya madaling i-maintain at i-improve.',
+  },
+  {
+    name: 'Joseph Abbelanosa',
+    position: 'QA Tester',
+    company: 'Intellismart Technology Inc.',
+    text: 'Maaasahan at may malalim na technical skills. Malaki ang naitulong niya sa pag-improve ng performance ng system at nakapagbigay ng praktikal na solusyon sa mga existing issues.',
+  },
+  {
+    name: 'Rod De Guzman',
+    position: 'OW&D Officer',
+    company: 'The Table Group Inc.',
+  },
+  {
+    name: 'Jeffrey Biona',
+    position: 'Chief Finance Officer',
+    company: 'Steelbar Installation Services',
+  },
+]
