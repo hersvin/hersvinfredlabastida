@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hersvin Fred Labastida — Developer Portfolio
 
-## Getting Started
+**Live site:** [hersvinfredlabastida.vercel.app](https://hersvinfredlabastida.vercel.app)
 
-First, run the development server:
+Full-stack developer (frontend focused) in Metro Manila with 3+ years building HR, payroll, inventory and operations systems end to end: **React and Next.js** web apps, **NestJS** APIs on PostgreSQL and MSSQL, and **React Native** mobile apps. Open to new opportunities.
+
+- LinkedIn: [linkedin.com/in/hersvinfred](https://www.linkedin.com/in/hersvinfred)
+- GitHub: [github.com/hersvin](https://github.com/hersvin)
+- Email: hersvinlabastida@gmail.com
+
+## Tech stack
+
+| Area | Tools |
+| --- | --- |
+| Framework | Next.js 16 (App Router), React 19 |
+| Language | TypeScript |
+| Styling | Tailwind CSS v4, Bricolage Grotesque and IBM Plex Sans, light and dark themes |
+| UI | Radix Toast, Lucide & Tabler icons |
+| Contact form | EmailJS |
+| Hosting | Vercel |
+
+## Features
+
+- One scrolling page built for recruiters: a hero ledger of what one hire covers, the business value, case studies, experience, references and contact.
+- Case studies taken from my public GitHub repositories, each framed as the business problem and what I built.
+- References marquee with DiceBear avatars; it pauses on hover and stays still for reduced motion.
+- SEO: Open Graph and Twitter cards, canonical URL and `Person` JSON-LD structured data.
+- Accessibility: skip link, semantic landmarks and lists, visible focus, labelled controls, reduced motion support.
+- All content lives in one typed file, [`src/lib/portfolio-data.ts`](src/lib/portfolio-data.ts).
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Environment variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The contact form needs an [EmailJS](https://www.emailjs.com/) account. Create `.env.local`:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+NEXT_PUBLIC_EMAILJS_SERVICE_ID=your_service_id
+NEXT_PUBLIC_EMAILJS_TEMPLATE_ID=your_template_id
+NEXT_PUBLIC_EMAILJS_KEY=your_public_key
+```
 
-## Learn More
+Without these, the form tells visitors to email directly instead of failing silently.
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+├─ app/            # layout (metadata, fonts, theme script), page (all sections), global styles
+├─ components/     # contact form, theme toggle, toast primitives
+├─ lib/            # portfolio-data.ts — all site content
+└─ utils/          # toast hook
+```
