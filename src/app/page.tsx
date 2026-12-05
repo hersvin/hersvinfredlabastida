@@ -372,9 +372,15 @@ function avatarUrl(name: string) {
 function ReferenceCard({ reference }: { reference: (typeof references)[number] }) {
   return (
     <figure className="flex h-full w-[19rem] shrink-0 flex-col rounded-lg border border-border bg-surface p-6 sm:w-[24rem]">
-      <blockquote lang="tl" className="flex-1 font-display text-lg leading-snug">
-        “{reference.text}”
-      </blockquote>
+      {reference.text ? (
+        <blockquote lang="tl" className="flex-1 font-display text-lg leading-snug">
+          “{reference.text}”
+        </blockquote>
+      ) : (
+        <p className="flex-1 text-muted-foreground">
+          Available as a reference. Contact details on request.
+        </p>
+      )}
       <figcaption className="mt-5 flex items-center gap-3">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -388,6 +394,7 @@ function ReferenceCard({ reference }: { reference: (typeof references)[number] }
         <div className="leading-tight">
           <p className="font-medium">{reference.name}</p>
           <p className="text-sm text-muted-foreground">{reference.position}</p>
+          <p className="text-sm text-muted-foreground">{reference.company}</p>
         </div>
       </figcaption>
     </figure>
@@ -398,7 +405,7 @@ function References() {
   return (
     <section aria-labelledby="references-title" className="border-t border-border py-20 sm:py-24">
       <div className={container}>
-        <SectionTitle id="references-title" title="References" intro="People I have built systems for." />
+        <SectionTitle id="references-title" title="References" intro="Teammates and clients I have built systems with." />
       </div>
       {/* Marquee: the list is rendered twice so the loop is seamless; the copy is hidden from screen readers.
           Hover or focus pauses it, and reduced-motion users get a static, scrollable row. */}
@@ -410,15 +417,10 @@ function References() {
                 <ReferenceCard reference={r} />
               </li>
             ))}
-            {references.map((r) => (
-              <li key={`${r.name}-repeat`} aria-hidden className="flex motion-reduce:hidden">
-                <ReferenceCard reference={r} />
-              </li>
-            ))}
           </ul>
           <ul className="flex gap-6 pr-6 motion-reduce:hidden" aria-hidden>
-            {[...references, ...references].map((r, i) => (
-              <li key={`${r.name}-copy-${i}`} className="flex">
+            {references.map((r) => (
+              <li key={`${r.name}-copy`} className="flex">
                 <ReferenceCard reference={r} />
               </li>
             ))}

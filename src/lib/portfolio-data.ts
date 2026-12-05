@@ -208,22 +208,35 @@ export const skills = [
   { group: 'Practice', items: 'Vitest, Zod, monorepos with pnpm, Docker, Git, Agile' },
 ]
 
-// TODO: replace each "Client" with the person's real position and company.
 // TODO: these quotes are in Tagalog. Add English versions (with the authors' OK) for international recruiters.
-export const references = [
+// TODO: add quotes for Rod De Guzman and Jeffrey Biona; until then their cards say they are available on request.
+export const references: { name: string; position: string; company: string; text?: string }[] = [
   {
     name: 'Franco De Chavez',
-    position: 'Client',
+    position: 'Web Developer',
+    company: 'Intellismart Technology Inc.',
     text: 'Maayos at organisado ang naging paggawa ng system para sa aming business workflow. Maganda ang communication at mabilis siyang mag-adjust sa changes na kailangan namin.',
   },
   {
     name: 'Michael Macabasag',
-    position: 'Client',
+    position: 'UI/UX Designer',
+    company: 'Intellismart Technology Inc.',
     text: 'Mahusay sa parehong frontend at backend development. Naipasa ang project bago ang deadline at malinis ang code kaya madaling i-maintain at i-improve.',
   },
   {
     name: 'Joseph Abbelanosa',
-    position: 'Client',
+    position: 'QA Tester',
+    company: 'Intellismart Technology Inc.',
     text: 'Maaasahan at may malalim na technical skills. Malaki ang naitulong niya sa pag-improve ng performance ng system at nakapagbigay ng praktikal na solusyon sa mga existing issues.',
+  },
+  {
+    name: 'Rod De Guzman',
+    position: 'OW&D Officer',
+    company: 'The Table Group Inc.',
+  },
+  {
+    name: 'Jeffrey Biona',
+    position: 'Chief Finance Officer',
+    company: 'Steelbar Installation Services',
   },
 ]
