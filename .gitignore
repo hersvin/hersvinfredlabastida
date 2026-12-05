@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# sauron agent harness
+.sauron/
+sauron.config.yaml
+.sauron.config.yaml
