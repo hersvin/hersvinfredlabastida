@@ -371,7 +371,7 @@ function avatarUrl(name: string) {
 
 function ReferenceCard({ reference }: { reference: (typeof references)[number] }) {
   return (
-    <figure className="flex w-[22rem] shrink-0 flex-col rounded-lg border border-border bg-surface p-6 sm:w-[26rem]">
+    <figure className="flex h-full w-[19rem] shrink-0 flex-col rounded-lg border border-border bg-surface p-6 sm:w-[24rem]">
       <blockquote lang="tl" className="flex-1 font-display text-lg leading-snug">
         “{reference.text}”
       </blockquote>
@@ -406,19 +406,19 @@ function References() {
         <div className="marquee-track flex w-max">
           <ul className="flex gap-6 pr-6">
             {references.map((r) => (
-              <li key={r.name}>
+              <li key={r.name} className="flex">
                 <ReferenceCard reference={r} />
               </li>
             ))}
             {references.map((r) => (
-              <li key={`${r.name}-repeat`} aria-hidden className="motion-reduce:hidden">
+              <li key={`${r.name}-repeat`} aria-hidden className="flex motion-reduce:hidden">
                 <ReferenceCard reference={r} />
               </li>
             ))}
           </ul>
           <ul className="flex gap-6 pr-6 motion-reduce:hidden" aria-hidden>
             {[...references, ...references].map((r, i) => (
-              <li key={`${r.name}-copy-${i}`}>
+              <li key={`${r.name}-copy-${i}`} className="flex">
                 <ReferenceCard reference={r} />
               </li>
             ))}
