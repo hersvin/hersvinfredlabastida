@@ -69,6 +69,7 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: 'church-management-system',
+    image: '/projects/church-management-system.png',
     name: 'Church Management System',
     kind: 'Web, API and mobile monorepo',
     problem:
@@ -81,6 +82,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'hris',
+    image: '/projects/hris.png',
     name: 'Human Resources Information System',
     kind: 'Company operations suite',
     problem:
@@ -93,6 +95,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'inventory',
+    image: '/projects/inventory.png',
     name: 'Inventory Management',
     kind: 'Operations dashboard',
     problem:
@@ -129,6 +132,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'grace-testament-church',
+    image: '/projects/grace-testament-church.png',
     name: 'Grace Testament Church website',
     kind: 'Live website',
     problem: 'A church needs a public site visitors can find, plus a place for staff to manage it.',

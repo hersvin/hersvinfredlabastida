@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { Mail, Phone, MapPin, Check, ExternalLink, Code2 } from 'lucide-react'
 import { IconBrandGithub, IconBrandLinkedin } from '@tabler/icons-react'
 import { ThemeToggle } from '@/components/theme-toggle'
@@ -245,6 +246,23 @@ function Work() {
               </div>
 
               <div className="grid gap-6 sm:grid-cols-2">
+                {study.image && (
+                  <figure className="overflow-hidden rounded-lg border border-border bg-surface shadow-[0_24px_48px_-32px_rgb(15_27_45/0.4)] sm:col-span-2">
+                    <div className="flex items-center gap-1.5 border-b border-border px-3 py-2" aria-hidden>
+                      <span className="h-2.5 w-2.5 rounded-full bg-border" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-border" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-border" />
+                    </div>
+                    <Image
+                      src={study.image}
+                      alt={`Screenshot of ${study.name}`}
+                      width={1280}
+                      height={800}
+                      sizes="(min-width: 1152px) 700px, (min-width: 768px) 60vw, 100vw"
+                      className="h-auto w-full"
+                    />
+                  </figure>
+                )}
                 <div>
                   <h4 className="text-sm font-semibold">The problem</h4>
                   <p className="mt-1.5 leading-relaxed text-muted-foreground">{study.problem}</p>
