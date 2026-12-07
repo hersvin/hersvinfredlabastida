@@ -63,13 +63,19 @@ export type CaseStudy = {
   stack: string[]
   repo?: string
   live?: string
-  image?: string
+  /** Screenshots, first one is shown large. Paths under /public. */
+  images?: { src: string; alt: string }[]
 }
 
 export const caseStudies: CaseStudy[] = [
   {
     slug: 'church-management-system',
-    image: '/projects/church-management-system.png',
+    images: [
+      { src: '/projects/church-management-system/landing.webp', alt: 'Public church website home page' },
+      { src: '/projects/church-management-system/dashboard.webp', alt: 'Admin dashboard with people, ministries, classes and attendance counts' },
+      { src: '/projects/church-management-system/members.webp', alt: 'Members list with search and filters' },
+      { src: '/projects/church-management-system/check-in.webp', alt: 'Service check-in screen' },
+    ],
     name: 'Church Management System',
     kind: 'Web, API and mobile monorepo',
     problem:
@@ -81,8 +87,64 @@ export const caseStudies: CaseStudy[] = [
     repo: 'https://github.com/hersvin/church-management-system',
   },
   {
+    slug: 'hris-infinity',
+    images: [
+      { src: '/projects/hris-infinity/dashboard.webp', alt: 'HR dashboard with attendance today, pending approvals, last payroll and headcount' },
+      { src: '/projects/hris-infinity/payroll-run.webp', alt: 'Finalized payroll run with gross pay, government contributions, tax, loans and net pay per employee' },
+      { src: '/projects/hris-infinity/payslip.webp', alt: 'Monthly payslip' },
+      { src: '/projects/hris-infinity/time-records.webp', alt: 'Daily time records' },
+    ],
+    name: 'HRIS Infinity',
+    kind: 'HR and payroll system',
+    problem:
+      'A manufacturer with monthly, daily and piece-rate workers computes attendance, deductions and pay by hand every cutoff, so payroll is slow and errors reach employees.',
+    built:
+      'A React (Vite) web app on an Express API with SQLite. Payroll is computed on the server from attendance, leave, loans and piece-rate output, with SSS, PhilHealth, Pag-IBIG and tax deductions, payslips, CSV export and automated tests for the pay math.',
+    modules: ['Employees and organization', 'Attendance and DTR corrections', 'Leave requests and credits', 'Payroll runs and payslips', 'Piece-rate pay and cash advances', 'Loans', 'Reports and headcount', 'Employee self-service'],
+    stack: ['React', 'Vite', 'Express', 'SQLite', 'Node test runner'],
+    repo: 'https://github.com/hersvin/HRIS-REACT',
+  },
+  {
+    slug: 'classroom',
+    images: [
+      { src: '/projects/classroom/class-stream.webp', alt: 'Class stream with announcements, materials and assignments' },
+      { src: '/projects/classroom/grade-sheet.webp', alt: 'Grade sheet with CSV download' },
+      { src: '/projects/classroom/admin-dashboard.webp', alt: 'Admin dashboard' },
+      { src: '/projects/classroom/turn-in-work.webp', alt: 'Student turning in an assignment' },
+    ],
+    name: 'UCC Classroom',
+    kind: 'Learning management system',
+    problem:
+      'A college runs classes across group chats and paper: announcements get lost, submissions are hard to track, and grades and attendance live in separate spreadsheets.',
+    built:
+      'A classroom platform with admin, instructor and student roles on an Express API with SQLite, secure sessions and file uploads: class streams, assignments with turn-in and grading, grade sheets with CSV export, and attendance.',
+    modules: ['Admin: students, instructors, sections, subjects', 'Class stream and materials', 'Assignments and turn-in', 'Grading and grade sheet', 'Attendance', 'Mobile-friendly student view'],
+    stack: ['Express', 'SQLite', 'JavaScript', 'Multer uploads', 'bcrypt'],
+    repo: 'https://github.com/hersvin/classroom-management-system',
+  },
+  {
+    slug: 'funeral',
+    images: [
+      { src: '/projects/funeral/home.webp', alt: 'Public home page with transfer request and planning options' },
+      { src: '/projects/funeral/services-and-prices.webp', alt: 'Services and prices catalog' },
+      { src: '/projects/funeral/plan-a-service.webp', alt: 'Step-by-step service planner for families' },
+      { src: '/projects/funeral/staff-desk.webp', alt: 'Staff desk overview with transfers, plans and messages' },
+    ],
+    name: 'Perpetual Funeral Services',
+    kind: 'Customer site and staff desk',
+    problem:
+      'Families call at any hour to arrange a transfer or plan a service, and staff track requests, prices and plans by phone and paper.',
+    built:
+      'A public site where families request a transfer, build a service plan with server-computed prices and track their request, plus a staff desk for transfers, plans, messages, obituaries, reviews and the price catalog. Express API with SQLite.',
+    modules: ['Transfer requests and tracking', 'Service plan builder', 'Services and price catalog', 'Obituaries and reviews', 'Family accounts', 'Staff desk'],
+    stack: ['Express', 'SQLite', 'JavaScript', 'Multer uploads'],
+    repo: 'https://github.com/hersvin/funeral-system',
+  },
+  {
     slug: 'hris',
-    image: '/projects/hris.png',
+    images: [
+      { src: '/projects/hris/dashboard.webp', alt: 'HR workspace dashboard with hours, leave balance, requests and payday' },
+    ],
     name: 'Human Resources Information System',
     kind: 'Company operations suite',
     problem:
@@ -95,7 +157,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'inventory',
-    image: '/projects/inventory.png',
+    images: [
+      { src: '/projects/inventory/products.webp', alt: 'Products table with stock levels and status' },
+    ],
     name: 'Inventory Management',
     kind: 'Operations dashboard',
     problem:
@@ -108,6 +172,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'pms',
+    images: [
+      { src: '/projects/pms/api-docs.webp', alt: 'Swagger API reference for the Performance Management System' },
+    ],
     name: 'Performance Management API',
     kind: 'Backend service',
     problem:
@@ -132,7 +199,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'grace-testament-church',
-    image: '/projects/grace-testament-church.png',
+    images: [
+      { src: '/projects/grace-testament-church/home.webp', alt: 'Grace Testament Church home page' },
+    ],
     name: 'Grace Testament Church website',
     kind: 'Live website',
     problem: 'A church needs a public site visitors can find, plus a place for staff to manage it.',
@@ -152,11 +221,8 @@ export const otherWork: { name: string; note: string; stack: string; repo?: stri
   { name: 'Day One', note: 'Job board for browsing and applying (at work, private code)', stack: 'React, Zustand, .NET, MSSQL' },
   { name: 'BookAJob', note: 'Marketplace for booking professionals', stack: 'Vue, Laravel, MySQL', repo: 'https://github.com/hersvin/BookAJob' },
   { name: 'ERP for SBF', note: 'Enterprise resource planning system', stack: 'JavaScript, SCSS', repo: 'https://github.com/hersvin/ERP_SBF' },
-  { name: 'HRIS in React', note: 'HR information system', stack: 'React, MySQL', repo: 'https://github.com/hersvin/HRIS-REACT' },
   { name: 'HRIS in Angular', note: 'The same HRIS rebuilt in Angular', stack: 'Angular, Ant Design, MongoDB', repo: 'https://github.com/hersvin/HRIS-ANGULAR' },
   { name: 'HRIS in PHP', note: 'The original HRIS', stack: 'PHP, MySQL', repo: 'https://github.com/hersvin/HRIS-PHP' },
-  { name: 'Classroom Management System', note: 'Classes and students', stack: 'PHP, MySQL', repo: 'https://github.com/hersvin/classroom-management-system' },
-  { name: 'Funeral System', note: 'Funeral service operations', stack: 'PHP, MySQL', repo: 'https://github.com/hersvin/funeral-system' },
   { name: 'Inventory API', note: 'Backend for the inventory dashboard, just started', stack: 'Not pushed yet', repo: 'https://github.com/hersvin/inventory-be' },
   { name: 'BizTrack', note: 'Business tracking app, just started', stack: 'Not pushed yet', repo: 'https://github.com/hersvin/biz-track' },
   { name: 'This portfolio', note: 'The site you are on', stack: 'Next.js, TypeScript, Tailwind CSS', repo: 'https://github.com/hersvin/hersvinfredlabastida' },
