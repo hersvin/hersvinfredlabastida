@@ -197,28 +197,15 @@ export const caseStudies: CaseStudy[] = [
     stack: ['React Native', 'Expo', 'Express', 'MySQL', 'Sequelize', 'JWT'],
     repo: 'https://github.com/hersvin/AIYUDA',
   },
-  {
-    slug: 'grace-testament-church',
-    images: [
-      { src: '/projects/grace-testament-church/home.webp', alt: 'Grace Testament Church home page' },
-    ],
-    name: 'Grace Testament Church website',
-    kind: 'Live website',
-    problem: 'A church needs a public site visitors can find, plus a place for staff to manage it.',
-    built: 'A Next.js site with a public landing area and an admin area, animated with Framer Motion and WebGL.',
-    modules: ['Public landing pages', 'Admin area'],
-    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
-    repo: 'https://github.com/hersvin/grace-testament-church',
-    live: 'https://grace-testament-church.vercel.app',
-  },
 ]
 
 /** Smaller and earlier projects, listed compactly. */
-export const otherWork: { name: string; note: string; stack: string; repo?: string }[] = [
+export const otherWork: { name: string; note: string; stack: string; repo?: string; live?: string }[] = [
   // TODO: confirm these three were built at Intellismart (no public code).
   { name: 'HRDotNet', note: 'HR web app: payroll, timekeeping, filing (at work, private code)', stack: 'React, TypeScript, .NET, MSSQL' },
   { name: 'HRPocket', note: 'HR mobile companion app (at work, private code)', stack: 'React, TypeScript, .NET' },
   { name: 'Day One', note: 'Job board for browsing and applying (at work, private code)', stack: 'React, Zustand, .NET, MSSQL' },
+  { name: 'Grace Testament Church website', note: 'Live church website with a public site and admin area', stack: 'Next.js, TypeScript, Tailwind CSS, Framer Motion', repo: 'https://github.com/hersvin/grace-testament-church', live: 'https://grace-testament-church.vercel.app' },
   { name: 'BookAJob', note: 'Marketplace for booking professionals', stack: 'Vue, Laravel, MySQL', repo: 'https://github.com/hersvin/BookAJob' },
   { name: 'ERP for SBF', note: 'Enterprise resource planning system', stack: 'JavaScript, SCSS', repo: 'https://github.com/hersvin/ERP_SBF' },
   { name: 'HRIS in Angular', note: 'The same HRIS rebuilt in Angular', stack: 'Angular, Ant Design, MongoDB', repo: 'https://github.com/hersvin/HRIS-ANGULAR' },

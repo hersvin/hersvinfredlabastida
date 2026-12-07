@@ -286,15 +286,29 @@ function Work() {
                 <span className="font-medium">{p.name}</span>
                 <span className="text-sm text-muted-foreground">{p.note}</span>
                 <span className="text-sm text-muted-foreground">{p.stack}</span>
-                {p.repo ? (
-                  <a
-                    href={p.repo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm font-medium underline decoration-ledger decoration-2 underline-offset-4"
-                  >
-                    Code<span className="sr-only"> for {p.name}</span>
-                  </a>
+                {p.repo || p.live ? (
+                  <span className="flex gap-4">
+                    {p.live && (
+                      <a
+                        href={p.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm font-medium underline decoration-ledger decoration-2 underline-offset-4"
+                      >
+                        Live<span className="sr-only"> site for {p.name}</span>
+                      </a>
+                    )}
+                    {p.repo && (
+                      <a
+                        href={p.repo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm font-medium underline decoration-ledger decoration-2 underline-offset-4"
+                      >
+                        Code<span className="sr-only"> for {p.name}</span>
+                      </a>
+                    )}
+                  </span>
                 ) : (
                   <span className="text-sm text-muted-foreground">Private</span>
                 )}
